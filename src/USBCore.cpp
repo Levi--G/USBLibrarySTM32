@@ -703,6 +703,11 @@ static uint8_t USBD_HID_Setup(USBD_HandleTypeDef *pdev,
       // transfer still in progress
       return (uint8_t)USBD_FAIL;
     }
+    if (req->wLength > USB_EP0_SIZE)
+    {
+      USBD_CtlError(pdev, req);
+      return (uint8_t)USBD_FAIL;
+    }
     EP0Setup = *req;
     EP_Buffers[0]->clear();
     Recv_EP0 = min(req->wLength, (uint16_t)(PACKETBUFFER_COUNT * USB_EP0_SIZE));
